@@ -1,0 +1,10 @@
+﻿  functions.cpp
+C:\Users\USER\Desktop\pv_521\Cplusplus\viselitsa\functions.cpp(44,57): warning C4267: аргумент: преобразование из "size_t" в "_Ty"; возможна потеря данных
+C:\Users\USER\Desktop\pv_521\Cplusplus\viselitsa\functions.cpp(44,57): warning C4267:         with
+C:\Users\USER\Desktop\pv_521\Cplusplus\viselitsa\functions.cpp(44,57): warning C4267:         [
+C:\Users\USER\Desktop\pv_521\Cplusplus\viselitsa\functions.cpp(44,57): warning C4267:             _Ty=int
+C:\Users\USER\Desktop\pv_521\Cplusplus\viselitsa\functions.cpp(44,57): warning C4267:         ]
+  main.cpp
+  Создание кода...
+C:\Users\USER\Desktop\pv_521\Cplusplus\viselitsa\functions.cpp(38,1): warning C4715: load_words: значение возвращается не при всех путях выполнения
+  viselitsa.vcxproj -> C:\Users\USER\Desktop\pv_521\Cplusplus\x64\Debug\viselitsa.exe
