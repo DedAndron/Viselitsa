@@ -18,7 +18,7 @@ static std::ostream& operator<<(std::ostream& os, const std::vector<char>& v)
 	return os;
 }
 
-std::vector<std::string> load_words(const std::string& filename)
+std::vector<std::string> Viselitsa::load_words(const std::string& filename)
 {
 	std::ifstream file;
 	std::string patch = filename;
@@ -37,7 +37,7 @@ std::vector<std::string> load_words(const std::string& filename)
 	}
 }
 
-std::string rand_word(const std::vector<std::string>& words) {
+std::string Viselitsa::rand_word(const std::vector<std::string>& words) {
     if (words.empty()) return "";
     static std::random_device rd;
     static std::mt19937 gen(rd());
@@ -45,7 +45,7 @@ std::string rand_word(const std::vector<std::string>& words) {
     return words[dis(gen)];
 }
 
-std::vector<char> split_word(const std::string& word)
+std::vector<char> Viselitsa::split_word(const std::string& word)
 {
 	std::vector<char>letters_list;
 	for (int i = 0; i < word.size(); i++) {
@@ -53,13 +53,13 @@ std::vector<char> split_word(const std::string& word)
 	}
 	return letters_list;
 }
-std::vector<char> close_word(const std::vector<char>& letters) {
+std::vector<char> Viselitsa::close_word(const std::vector<char>& letters) {
 	std::vector<char>open;
 	open.resize(letters.size(), '_');
 	return open;
 }
 
-bool find_word(const std::vector<char>& letters, std::vector<char>& openned, int& attempts)
+bool Viselitsa::find_word(const std::vector<char>& letters, std::vector<char>& openned, int& attempts)
 {
 	char let;
 	std::cout << "\nEnter letter:" << std::endl;
@@ -82,7 +82,7 @@ bool find_word(const std::vector<char>& letters, std::vector<char>& openned, int
 	return found;
 }
 
-int start_game()
+int Viselitsa::start_game()
 {
 	std::vector<std::string> words = load_words("dictionary.txt");
 	if (words.empty()) {
@@ -107,8 +107,9 @@ int start_game()
 	return 0;
 }
 
-void main_menu()
+int main_menu()
 {
+	Viselitsa v;
 	int userChoice = 0;
 	do {
 		std::cout << "\n=== Game menu ===" << std::endl;
@@ -118,11 +119,15 @@ void main_menu()
 		switch (userChoice) {
 		case 1:
 			std::cout << std::endl;
-			start_game();
+			v.start_game();
 			break;
+		case 2:
+			return 1;
 		default:
 			std::cout << std::endl;
 			std::cout << "Invalid choice!" << std::endl;
 		};
 	} while (userChoice != 2);
+	return 0;
 }
+
