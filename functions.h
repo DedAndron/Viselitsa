@@ -3,6 +3,23 @@
 #include <vector>
 #include <string>
 #include <random>
+#include <ctime>
+
+class ProgramTimer {
+private:
+    clock_t startTime;
+    clock_t endTime;
+    bool running;
+public:
+    ProgramTimer();
+
+    void start();
+
+    void stop();
+
+    double getTime() const;
+};
+
 
 class Viselitsa {
     std::vector<std::string> words;

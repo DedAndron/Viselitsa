@@ -8,6 +8,36 @@ static int choice() {
 	return userChoice;
 }
 
+ProgramTimer::ProgramTimer()
+{
+	startTime = 0;
+	endTime = 0;
+	running = false;
+}
+
+void ProgramTimer::start()
+{
+	running = true;
+	startTime = clock();
+}
+
+void ProgramTimer::stop()
+{
+	if (running) {
+		endTime = clock();
+		running = false;
+	}
+}
+
+double ProgramTimer::getTime() const
+{
+	if (running) {
+		return double(clock() - startTime) / CLOCKS_PER_SEC;
+	}
+	else
+		return double(endTime - startTime) / CLOCKS_PER_SEC;
+}
+
 static std::ostream& operator<<(std::ostream& os, const std::vector<char>& v)
 {
 	for (size_t i = 0; i < v.size(); ++i) {
@@ -84,6 +114,8 @@ bool Viselitsa::find_word(const std::vector<char>& letters, std::vector<char>& o
 
 int Viselitsa::start_game()
 {
+	ProgramTimer gameTimer;
+	gameTimer.start();
 	std::vector<std::string> words = load_words("dictionary.txt");
 	if (words.empty()) {
 		std::cerr << "File is empty or dont found. Close game." << std::endl;
@@ -103,6 +135,8 @@ int Viselitsa::start_game()
 	else {
 		std::cout << "\nYou Loose" << std::endl << "Hidden word: " << word << std::endl;
 	}
+	gameTimer.stop();
+	std::cout << "Game time: " << gameTimer.getTime() << " sec.\n";
 	main_menu();
 	return 0;
 }
@@ -130,4 +164,5 @@ int main_menu()
 	} while (userChoice != 2);
 	return 0;
 }
+
 
